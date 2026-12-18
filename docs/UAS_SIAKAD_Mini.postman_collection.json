@@ -1,0 +1,72 @@
+{
+  "info": {
+    "name": "UAS Rekayasa Web - SIAKAD-Mini API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Login API (Get Sanctum Token)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"email\":\"admin@siakad.test\",\"password\":\"password123\"}", "options": {"raw": {"language": "json"}}},
+        "url": "{{base_url}}/api/v1/login"
+      }
+    },
+    {
+      "name": "2. List Mata Kuliah",
+      "request": {"method": "GET", "url": "{{base_url}}/api/v1/mata-kuliah"}
+    },
+    {
+      "name": "3. Detail Mata Kuliah",
+      "request": {"method": "GET", "url": "{{base_url}}/api/v1/mata-kuliah/1"}
+    },
+    {
+      "name": "4. Tambah Mata Kuliah",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Accept", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"kode_mk\":\"SIF999\",\"nama_mk\":\"Cloud Computing\",\"sks\":3,\"semester\":5}", "options": {"raw": {"language": "json"}}},
+        "url": "{{base_url}}/api/v1/mata-kuliah"
+      }
+    },
+    {
+      "name": "5. Update Mata Kuliah",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Accept", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"nama_mk\":\"Cloud Computing Lanjut\"}", "options": {"raw": {"language": "json"}}},
+        "url": "{{base_url}}/api/v1/mata-kuliah/1"
+      }
+    },
+    {
+      "name": "6. Hapus Mata Kuliah",
+      "request": {
+        "method": "DELETE",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/v1/mata-kuliah/1"
+      }
+    },
+    {
+      "name": "7. Ambil KRS (Aturan Bisnis)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Accept", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"mahasiswa_id\":1,\"mata_kuliah_id\":3,\"semester_tahun\":\"2026/2027 Gasal\"}", "options": {"raw": {"language": "json"}}},
+        "url": "{{base_url}}/api/v1/krs/ambil"
+      }
+    },
+    {
+      "name": "8. Hitung IPS Mahasiswa",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/v1/mahasiswa/1/ips"
+      }
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://uas_rekayasaweb_251011700945.test"},
+    {"key": "token", "value": ""}
+  ]
+}
